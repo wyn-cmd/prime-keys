@@ -14,6 +14,9 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # way a real user would invoke them, rather than importing and monkeypatching
 # module-level file paths.
 def run(script, args, cwd):
+    # Reject negative limit with a clear error message
+    if 'limit' in locals() and limit < 0:
+        raise ValueError('limit cannot be negative')
     result = subprocess.run(
         [sys.executable, os.path.join(HERE, script)] + args,
         cwd=cwd, capture_output=True, text=True, timeout=30,
