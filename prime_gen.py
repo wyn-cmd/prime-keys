@@ -103,6 +103,8 @@ def main(argv=None):
 
     if args.gen:
         print('---------------------generating random key...---------------------')
+        prime = generate_verified_prime(args.bits or DEFAULT_KEY_BITS)
+        print(prime)
         return
 
     if args.newkey:
